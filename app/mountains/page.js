@@ -1,0 +1,73 @@
+import { db } from "../../lib/db.js";
+import { Mountain, MountainDetail } from "../../lib/models.js";
+import LinkChips from "../../components/LinkChips.jsx";
+
+export const dynamic = "force-dynamic";
+
+export default async function MountainsPage() {
+  await db();
+  const [rows, details] = await Promise.all([
+    Mountain.find().sort({ rank: 1 }).lean(),
+    MountainDetail.find().sort({ order: 1 }).lean()
+  ]);
+
+  return (
+    <section id="mountains" className="mx-auto max-w-[1100px] px-6 py-12">
+      <h2 className="mb-6 border-l-[6px] border-ocean pl-[14px] text-[1.8rem] font-bold">
+        ශ්‍රී ලංකාවේ උසම කඳු 10
+      </h2>
+      <p className="mb-6 max-w-[820px] font-sinhala leading-[1.8] text-muted">
+        ශ්‍රී ලංකාවේ උසම කඳු පිහිටා ඇත්තේ මධ්‍යම කඳුකරයේය. ඒ අතරින් උස අනුව
+        ප්‍රධානතම කඳු 10 පිළිබඳ සම්පූර්ණ තොරතුරු පහත දැක්වේ.
+      </p>
+
+      <table className="w-full overflow-hidden rounded-[10px] border-collapse bg-white font-sinhala shadow-[0_4px_14px_rgba(11,59,56,0.08)]">
+        <tbody>
+          <tr>
+            <th className="bg-deep px-4 py-[14px] text-left text-[0.92rem] font-semibold text-white">ස්ථානය</th>
+            <th className="bg-deep px-4 py-[14px] text-left text-[0.92rem] font-semibold text-white">කන්දේ නම</th>
+            <th className="bg-deep px-4 py-[14px] text-left text-[0.92rem] font-semibold text-white">උස (මීටර් / අඩි)</th>
+            <th className="bg-deep px-4 py-[14px] text-left text-[0.92rem] font-semibold text-white">දිස්ත්‍රික්කය / ප්‍රදේශය</th>
+          </tr>
+          {rows.map((m) => (
+            <tr key={String(m._id)}>
+              <td className="border-b border-foam px-4 py-[14px] align-top leading-[1.7] text-ink">
+                <b className="text-ocean">{m.rank}</b>
+              </td>
+              <td className="border-b border-foam px-4 py-[14px] align-top leading-[1.7] text-ink">
+                <b className="text-ocean">{m.name}</b>
+              </td>
+              <td className="border-b border-foam px-4 py-[14px] align-top leading-[1.7] text-ink">
+                {m.heightMeters} ({m.heightFeet})
+              </td>
+              <td className="border-b border-foam px-4 py-[14px] align-top leading-[1.7] text-ink">
+                {m.district}
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+
+      <p className="mt-[14px] mb-[26px] font-sinhala text-[0.85rem] text-muted">
+        සටහන: ඇතැම් මිනුම් ක්‍රම අනුව Conical Hill සහ මහා කුඩුගල අතර සුළු
+        උස වෙනස්කම් වාර්තා වේ.
+      </p>
+
+      <div className="mb-[26px] rounded-xl bg-white p-7 shadow-[0_6px_20px_rgba(11,59,56,0.08)]">
+        <h3 className="mb-4 font-sinhala text-[1.25rem] font-bold text-deep">
+          ප්‍රධාන කඳු පිළිබඳ විශේෂ විස්තර
+        </h3>
+        {details.map((d) => (
+          <div
+            key={String(d._id)}
+            className="mb-[14px] rounded-lg border-l-4 border-sunset bg-sand px-[18px] py-[14px] font-sinhala leading-[1.7] transition last:mb-0 hover:-translate-y-1 hover:shadow-[0_10px_24px_rgba(11,59,56,0.16)]"
+          >
+            <span className="mb-1 block text-[1.1rem] font-bold text-deep">{d.title}</span>
+            <span className="text-[0.95rem] text-ink">{d.note}</span>
+            {d.linkUrl && <LinkChips variant="film" links={[{ label: d.linkLabel, url: d.linkUrl }]} />}
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}

@@ -1,0 +1,27 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ocean: #0e7c74;
+  --color-deep: #0b3b38;
+  --color-gold: #f5b841;
+  --color-sunset: #e86a33;
+  --color-sand: #f8f3e9;
+  --color-foam: #e4f2ec;
+  --color-ink: #122b29;
+  --color-muted: #5c6b66;
+
+  --font-display: "Chakra Petch", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+  --font-sinhala: "Noto Sans Sinhala", sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-display);
+  background-color: var(--color-sand);
+  color: var(--color-ink);
+  line-height: 1.6;
+}

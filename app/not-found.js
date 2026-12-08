@@ -1,0 +1,18 @@
+import Link from "next/link";
+
+export default function NotFound() {
+  return (
+    <section className="mx-auto max-w-[1100px] px-6 py-12">
+      <h2 className="mb-6 border-l-[6px] border-ocean pl-[14px] text-[1.8rem] font-bold">
+        Page not found
+      </h2>
+      <p className="max-w-[820px] font-sinhala leading-[1.8] text-muted">
+        That page doesn't exist.{" "}
+        <Link href="/" className="text-ocean no-underline hover:underline">
+          Back to the home page
+        </Link>
+        .
+      </p>
+    </section>
+  );
+}
