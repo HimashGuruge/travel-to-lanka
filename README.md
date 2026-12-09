@@ -12,7 +12,7 @@ Live dev URL: `http://localhost:5174`
 | Mountains | `/mountains` | Top-10 peaks table (Pidurutalagala → Namunukula) + special detail cards |
 | Facts | `/facts` | Sri Lanka by the numbers (UNESCO sites, history, distance, …) |
 | About | `/about` | Trip-planning tips + working inquiry form |
-| History | `/history` | 2,500+ years of history and modern politics (lists + tables) |
+| History | `/history` | 6 sections: ancient kingdoms → colonial era → post-independence politics → 2022 crisis & 2024 upheaval, plus a UNESCO World Heritage sites table and cultural heritage |
 | Cinema | `/cinema` | 16 Sinhala films in 3 categories with watch links |
 
 - Sinhala typography via **Noto Sans Sinhala**, headings in **Chakra Petch**, mono labels in **JetBrains Mono**
@@ -59,7 +59,7 @@ cp .env.example .env
 
 # 3. seed the content (clears collections, keeps existing inquiries)
 npm run seed
-# → destinations:8  mountains:10  mountainDetails:6  facts:4  history:4  films:16
+# → destinations:8  mountains:10  mountainDetails:6  facts:4  history:6  films:16
 
 # 4. run
 npm run dev          # http://localhost:5174
