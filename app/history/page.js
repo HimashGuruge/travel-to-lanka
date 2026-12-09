@@ -9,12 +9,12 @@ export default async function HistoryPage() {
   const items = await HistorySection.find().sort({ order: 1 }).lean();
 
   return (
-    <section id="history" className="bg-white px-6 py-14">
+    <section id="history" className="page-enter bg-white dark:bg-panel px-6 py-14">
       <div className="mx-auto max-w-[1100px]">
         <h2 className="mb-3 border-l-[6px] border-sunset pl-[14px] text-[1.9rem] font-bold text-deep">
           ශ්‍රී ලංකාවේ ඉතිහාසය සහ දේශපාලනය
         </h2>
-        <p className="mb-8 max-w-[800px] font-sinhala leading-[1.8] text-muted">
+        <p className="mb-8 max-w-[800px] font-sinhala leading-[1.8] text-muted dark:text-[#A9C6BE]">
           ශ්‍රී ලංකාවේ වසර 2,500කට අධික ඉතිහාසය සහ නූතන දේශපාලන "ගේම්" (බල අරගල)
           පිළිබඳ සම්පූර්ණ විස්තරය පහත දැක්වේ.
         </p>
@@ -26,7 +26,7 @@ export default async function HistoryPage() {
           >
             <h3 className="mb-4 font-sinhala text-[1.25rem] font-bold text-deep">{s.title}</h3>
             {s.lead && (
-              <p className="mb-1.5 font-sinhala leading-[1.8] text-ink">
+              <p className="mb-1.5 font-sinhala leading-[1.8] text-ink dark:text-foam">
                 <RichText text={s.lead} />
               </p>
             )}
@@ -41,7 +41,7 @@ export default async function HistoryPage() {
                   it.type === "table" ? (
                     <table
                       key={ii}
-                      className="w-full overflow-hidden rounded-[10px] border-collapse bg-white font-sinhala shadow-[0_4px_14px_rgba(11,59,56,0.08)]"
+                      className="w-full overflow-hidden rounded-[10px] border-collapse bg-white dark:bg-panel font-sinhala shadow-[0_4px_14px_rgba(11,59,56,0.08)]"
                     >
                       <tbody>
                         <tr>
@@ -59,7 +59,7 @@ export default async function HistoryPage() {
                             {row.map((cell, ci) => (
                               <td
                                 key={ci}
-                                className={`px-4 py-[14px] align-top leading-[1.7] text-ink ${
+                                className={`px-4 py-[14px] align-top leading-[1.7] text-ink dark:text-foam ${
                                   ri === it.rows.length - 1 ? "" : "border-b border-foam"
                                 }`}
                               >
@@ -72,7 +72,7 @@ export default async function HistoryPage() {
                     </table>
                   ) : (
                     <ul key={ii} className="m-0 list-none p-0">
-                      <li className="mb-[14px] rounded-lg border-l-4 border-ocean bg-white px-[18px] py-4 font-sinhala leading-[1.8] text-ink last:mb-0">
+                      <li className="mb-[14px] rounded-lg border-l-4 border-ocean bg-white dark:bg-panel px-[18px] py-4 font-sinhala leading-[1.8] text-ink dark:text-foam last:mb-0">
                         <b className="text-deep">
                           <RichText text={it.label} />
                         </b>{" "}

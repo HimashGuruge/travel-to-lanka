@@ -8,12 +8,12 @@ export default async function FactsPage() {
   const items = await Fact.find().sort({ order: 1 }).lean();
 
   return (
-    <section id="facts" className="bg-foam px-6 py-10">
+    <section id="facts" className="page-enter bg-foam px-6 py-10">
       <div className="mx-auto max-w-[1100px]">
         <h2 className="mb-4 text-[1.6rem] text-deep">සංඛ්‍යාලේඛනවලින් ශ්‍රී ලංකාව</h2>
         <div className="grid grid-cols-[repeat(auto-fill,minmax(240px,1fr))] gap-4">
           {items.map((f) => (
-            <div key={String(f._id)} className="rounded-lg bg-white/75 px-4 py-[14px]">
+            <div key={String(f._id)} className="rounded-lg bg-white/75 px-4 py-[14px] dark:bg-panel">
               <b className="block text-[1.4rem] text-deep">{f.value}</b>
               <span className="text-[0.85rem] text-[#3E5F58]">{f.label}</span>
             </div>

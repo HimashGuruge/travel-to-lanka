@@ -5,9 +5,9 @@ import { useState } from "react";
 const EMPTY = { name: "", email: "", phone: "", travelDate: "", message: "" };
 
 const labelClass =
-  "mb-1.5 font-mono text-[0.85rem] uppercase tracking-wide text-muted";
+  "mb-1.5 font-mono text-[0.85rem] uppercase tracking-wide text-muted dark:text-[#A9C6BE]";
 const inputClass =
-  "w-full rounded-lg border border-ocean/30 bg-white px-[13px] py-[11px] text-[0.95rem] text-ink focus:outline-2 focus:outline-ocean";
+  "w-full rounded-lg border border-ocean/30 bg-white dark:bg-panel2 dark:text-foam px-[13px] py-[11px] text-[0.95rem] text-ink focus:outline-2 focus:outline-ocean";
 
 export default function InquiryForm() {
   const [form, setForm] = useState(EMPTY);

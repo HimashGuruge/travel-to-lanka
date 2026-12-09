@@ -1,5 +1,7 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme {
   --color-ocean: #0e7c74;
   --color-deep: #0b3b38;
@@ -10,9 +12,78 @@
   --color-ink: #122b29;
   --color-muted: #5c6b66;
 
+  /* dark-mode surfaces */
+  --color-night: #0c1a18;
+  --color-panel: #132623;
+  --color-panel2: #1a322e;
+
   --font-display: "Chakra Petch", sans-serif;
   --font-mono: "JetBrains Mono", monospace;
   --font-sinhala: "Noto Sans Sinhala", sans-serif;
+
+  --animate-rise: rise 0.6s ease-out both;
+  --animate-drift: drift 9s ease-in-out infinite;
+  --animate-bob: bob 1.8s ease-in-out infinite;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes drift {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(26px, -18px) scale(1.18);
+  }
+}
+
+@keyframes bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(7px);
+  }
+}
+
+@keyframes waveShift {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes gradientPan {
+  to {
+    background-position: 200% center;
+  }
+}
+
+@keyframes pageSlide {
+  from {
+    opacity: 0;
+    transform: translateX(42px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
 }
 
 html {
@@ -24,4 +95,134 @@ body {
   background-color: var(--color-sand);
   color: var(--color-ink);
   line-height: 1.6;
+}
+
+.dark body {
+  background-color: var(--color-night);
+  color: #e6efec;
+}
+
+/* scroll-reveal: hidden until .is-visible is added by <Reveal /> */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* animated ocean-wave dividers (two layers drifting at different speeds) */
+.wave-divider {
+  position: relative;
+  height: 70px;
+  overflow: hidden;
+}
+.wave-track {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  width: 200%;
+  height: 100%;
+}
+.wave-track--front {
+  animation: waveShift 12s linear infinite;
+}
+.wave-track--back {
+  animation: waveShift 20s linear infinite reverse;
+}
+.wave-path {
+  width: 50%;
+  height: 100%;
+  flex-shrink: 0;
+}
+.wave-deep .wave-path {
+  fill: var(--color-deep);
+}
+.wave-sand .wave-path {
+  fill: var(--color-sand);
+}
+.dark .wave-sand .wave-path {
+  fill: var(--color-night);
+}
+
+/* infinite scrolling text strip */
+.marquee {
+  overflow: hidden;
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 26s linear infinite;
+}
+.marquee-track span {
+  white-space: nowrap;
+}
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+/* light sweep across destination cards on hover */
+.sheen {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(
+    105deg,
+    transparent 42%,
+    rgba(255, 255, 255, 0.28) 50%,
+    transparent 58%
+  );
+  transform: translateX(-130%);
+  transition: transform 0.8s ease;
+}
+.group:hover .sheen {
+  transform: translateX(130%);
+}
+
+/* slowly panning gradient text */
+.text-pan {
+  background-image: linear-gradient(
+    90deg,
+    var(--color-ocean),
+    var(--color-gold),
+    var(--color-sunset),
+    var(--color-ocean)
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: gradientPan 7s linear infinite;
+}
+
+/* page transition: each page slides in from the right when it mounts
+   (App Router remounts pages on client-side navigation, so this replays
+   on every link click) */
+.page-enter {
+  animation: pageSlide 0.45s ease-out both;
+}
+
+/* respect users who prefer less motion */
+@media (prefers-reduced-motion: reduce) {
+  .animate-rise,
+  .animate-drift,
+  .animate-bob,
+  .wave-track,
+  .marquee-track,
+  .text-pan,
+  .page-enter {
+    animation: none !important;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .sheen {
+    display: none;
+  }
 }

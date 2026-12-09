@@ -25,12 +25,12 @@ export default async function CinemaPage() {
   const films = await Film.find().sort({ order: 1 }).lean();
 
   return (
-    <section id="cinema" className="bg-foam px-6 py-14">
+    <section id="cinema" className="page-enter bg-foam px-6 py-14">
       <div className="mx-auto max-w-[1100px]">
         <h2 className="mb-3 border-l-[6px] border-gold pl-[14px] text-[1.9rem] font-bold text-deep">
           ශ්‍රී ලංකාවේ සිනමා ඉතිහාසය
         </h2>
-        <p className="mb-8 max-w-[820px] font-sinhala leading-[1.8] text-muted">
+        <p className="mb-8 max-w-[820px] font-sinhala leading-[1.8] text-muted dark:text-[#A9C6BE]">
           ශ්‍රී ලංකාවේ සිනමා ඉතිහාසය තුළ දේශීය මෙන්ම ජාත්‍යන්තර වශයෙන්ද ඉහළම ඇගයීමට
           ලක් වූ විශිෂ්ටතම සිංහල චිත්‍රපට කිහිපයක් පහත දැක්වේ.
         </p>
@@ -41,7 +41,7 @@ export default async function CinemaPage() {
           return (
             <div
               key={key}
-              className="mb-[26px] rounded-xl bg-white p-7 shadow-[0_6px_20px_rgba(11,59,56,0.08)]"
+              className="mb-[26px] rounded-xl bg-white dark:bg-panel p-7 shadow-[0_6px_20px_rgba(11,59,56,0.08)]"
             >
               <h3 className="mb-[18px] font-sinhala text-[1.25rem] font-bold text-deep">{heading}</h3>
               {categoryFilms.map((f) => (
@@ -53,7 +53,7 @@ export default async function CinemaPage() {
                   <span className="mb-2 block text-[0.85rem] font-semibold text-ocean">
                     අධ්‍යක්ෂණය: {f.director}
                   </span>
-                  <span className="text-[0.95rem] text-ink [&_b]:text-sunset">
+                  <span className="text-[0.95rem] text-ink dark:text-foam [&_b]:text-sunset">
                     <RichText text={f.note} />
                   </span>
                   {f.links && f.links.length > 0 && (
