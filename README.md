@@ -1,5 +1,7 @@
 # Travel to Lanka 🇱🇰
 
+![Travel to Lanka homepage](screenshot.png)
+
 A Sri Lanka travel guide built with **Next.js (App Router) + Tailwind CSS**, serving English and Sinhala content from a **MongoDB Atlas** database.
 
 Live dev URL: `http://localhost:5174`
