@@ -8,6 +8,7 @@ import ThemeToggle from "./ThemeToggle.jsx";
 const LINKS = [
   { to: "/mountains", label: "Mountains" },
   { to: "/facts", label: "Facts" },
+  { to: "/food", label: "Food" },
   { to: "/about", label: "About" },
   { to: "/history", label: "History" },
   { to: "/cinema", label: "Cinema" }
