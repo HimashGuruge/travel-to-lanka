@@ -22,6 +22,16 @@ Live dev URL: `http://localhost:5174`
 - `*text*` markers in the database render as **bold** (see `components/RichText.jsx`)
 - Server components fetch data directly with Mongoose; API routes mirror the same data as JSON
 
+## Page screenshots
+
+| Mountains | Food |
+|---|---|
+| ![Mountains page](screenshot-mountains.png) | ![Food page](screenshot-food.png) |
+
+| Cinema | History |
+|---|---|
+| ![Cinema page](screenshot-cinema.png) | ![History page](screenshot-history.png) |
+
 ## Tech stack
 
 - **Next.js 15** (App Router, route handlers)
