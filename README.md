@@ -11,6 +11,7 @@ Live dev URL: `http://localhost:5174`
 | Home | `/` | Hero, intro, 8 destination cards (Sigiriya, Galle Fort, Blue Train, Yala, Kandy, Adam's Peak, tea hills, Mirissa) |
 | Mountains | `/mountains` | Top-10 peaks table (Pidurutalagala → Namunukula) + special detail cards |
 | Facts | `/facts` | Sri Lanka by the numbers (UNESCO sites, history, distance, …) |
+| Food | `/food` | 8 Sri Lankan dishes (rice & curry, kottu, hoppers, watalappan, Ceylon tea) + eating tips |
 | About | `/about` | Trip-planning tips + working inquiry form |
 | History | `/history` | 6 sections: ancient kingdoms → colonial era → post-independence politics → 2022 crisis & 2024 upheaval, plus a UNESCO World Heritage sites table and cultural heritage |
 | Cinema | `/cinema` | 16 Sinhala films in 3 categories with watch links |
@@ -32,9 +33,12 @@ Live dev URL: `http://localhost:5174`
 ```
 nextjs/
 ├── app/
-│   ├── layout.js          # fonts, metadata, Header/Footer
+│   ├── layout.js          # fonts, metadata (OpenGraph/Twitter), Header/Footer, skip link
 │   ├── page.js            # home (hero + destinations)
-│   ├── mountains/ facts/ about/ history/ cinema/
+│   ├── loading.js         # Suspense loading state (spinner, aria-live)
+│   ├── error.js           # error boundary with reset button
+│   ├── icon.svg           # favicon
+│   ├── mountains/ facts/ about/ history/ cinema/ food/
 │   ├── not-found.js
 │   ├── globals.css        # Tailwind v4 @theme tokens
 │   └── api/               # destinations, mountains, facts, history, films, inquiries, health

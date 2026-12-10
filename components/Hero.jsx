@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import Image from "next/image";
 import WaveDivider from "./WaveDivider.jsx";
 
 const WORDS = ["The", "Island", "of", "a", "Thousand", "Wonders"];
@@ -33,8 +34,17 @@ export default function Hero() {
       <div
         ref={bgRef}
         aria-hidden
-        className="absolute left-0 right-0 -top-[35%] bottom-0 bg-[url('/images-small/travel.jpg')] bg-cover bg-center will-change-transform"
-      />
+        className="absolute left-0 right-0 -top-[35%] bottom-0 will-change-transform"
+      >
+        <Image
+          src="/images-small/travel.jpg"
+          alt=""
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover"
+        />
+      </div>
       <div
         aria-hidden
         className="absolute inset-0 bg-[linear-gradient(to_top,rgba(11,59,56,0.78),rgba(232,106,51,0.25)_60%,transparent)]"

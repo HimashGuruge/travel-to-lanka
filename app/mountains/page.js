@@ -2,6 +2,12 @@ import { db } from "../../lib/db.js";
 import { Mountain, MountainDetail } from "../../lib/models.js";
 import LinkChips from "../../components/LinkChips.jsx";
 
+export const metadata = {
+  title: "Top 10 Mountains — ශ්‍රී ලංකාවේ උසම කඳු 10",
+  description:
+    "The ten highest mountains of Sri Lanka with heights in metres and feet, plus notes on the famous peaks of the central highlands."
+};
+
 export const dynamic = "force-dynamic";
 
 export default async function MountainsPage() {
@@ -13,9 +19,9 @@ export default async function MountainsPage() {
 
   return (
     <section id="mountains" className="page-enter mx-auto max-w-[1100px] px-6 py-12">
-      <h2 className="mb-6 border-l-[6px] border-ocean pl-[14px] text-[1.8rem] font-bold">
+      <h1 className="mb-6 border-l-[6px] border-ocean pl-[14px] text-[1.8rem] font-bold">
         ශ්‍රී ලංකාවේ උසම කඳු 10
-      </h2>
+      </h1>
       <p className="mb-6 max-w-[820px] font-sinhala leading-[1.8] text-muted dark:text-[#A9C6BE]">
         ශ්‍රී ලංකාවේ උසම කඳු පිහිටා ඇත්තේ මධ්‍යම කඳුකරයේය. එම කඳු අතරින්
         උසින්ම මුල් 10 පිළිබඳ විස්තර පහත දක්වා ඇත.

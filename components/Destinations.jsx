@@ -95,6 +95,8 @@ export default function Destinations({ items }) {
                 <img
                   src={d.image}
                   alt={d.name}
+                  loading="lazy"
+                  decoding="async"
                   className="h-[220px] w-full object-cover transition-transform duration-[400ms] group-hover:scale-[1.08]"
                 />
                 <div aria-hidden className="sheen" />

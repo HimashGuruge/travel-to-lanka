@@ -21,7 +21,8 @@ export default function ThemeToggle() {
   return (
     <button
       onClick={toggle}
-      aria-label="Toggle dark mode"
+      aria-label={dark ? "Switch to light mode" : "Switch to dark mode"}
+      aria-pressed={dark}
       title={dark ? "Switch to light mode" : "Switch to dark mode"}
       className="rounded-full border-2 border-foam/40 px-3 py-1.5 text-[1rem] transition hover:border-gold hover:bg-foam/10"
     >

@@ -3,6 +3,12 @@ import { Film } from "../../lib/models.js";
 import RichText from "../../components/RichText.jsx";
 import LinkChips from "../../components/LinkChips.jsx";
 
+export const metadata = {
+  title: "Cinema — ශ්‍රී ලංකාවේ සිනමා ඉතිහාසය",
+  description:
+    "The best of Sinhala cinema — classic award-winning films, modern critically acclaimed movies and commercial blockbusters."
+};
+
 export const dynamic = "force-dynamic";
 
 const CATEGORIES = [
@@ -27,9 +33,9 @@ export default async function CinemaPage() {
   return (
     <section id="cinema" className="page-enter bg-foam px-6 py-14">
       <div className="mx-auto max-w-[1100px]">
-        <h2 className="mb-3 border-l-[6px] border-gold pl-[14px] text-[1.9rem] font-bold text-deep">
+        <h1 className="mb-3 border-l-[6px] border-gold pl-[14px] text-[1.9rem] font-bold text-deep">
           ශ්‍රී ලංකාවේ සිනමා ඉතිහාසය
-        </h2>
+        </h1>
         <p className="mb-8 max-w-[820px] font-sinhala leading-[1.8] text-muted dark:text-[#A9C6BE]">
           ශ්‍රී ලංකාවේ සිනමා ඉතිහාසය තුළ දේශීය මෙන්ම ජාත්‍යන්තර වශයෙන්ද ඉහළම ඇගයීමට
           ලක් වූ විශිෂ්ටතම සිංහල චිත්‍රපට කිහිපයක් පහත දැක්වේ.

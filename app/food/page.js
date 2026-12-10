@@ -49,13 +49,19 @@ const TIPS = [
 
 const TIP_ACCENTS = ["border-ocean", "border-gold", "border-sunset"];
 
+export const metadata = {
+  title: "Food — ශ්‍රී ලංකාවේ ආහාර සංස්කෘතිය",
+  description:
+    "Sri Lankan food culture — rice & curry, kottu roti, hoppers, watalappan, Ceylon tea, and tips for eating like a local."
+};
+
 export default function FoodPage() {
   return (
     <section id="food" className="page-enter bg-foam px-6 py-14">
       <div className="mx-auto max-w-[1100px]">
-        <h2 className="mb-3 border-l-[6px] border-gold pl-[14px] text-[1.9rem] font-bold text-deep">
+        <h1 className="mb-3 border-l-[6px] border-gold pl-[14px] text-[1.9rem] font-bold text-deep">
           ශ්‍රී ලංකාවේ ආහාර සංස්කෘතිය
-        </h2>
+        </h1>
         <p className="mb-8 max-w-[820px] font-sinhala leading-[1.8] text-muted dark:text-[#A9C6BE]">
           ශ්‍රී ලංකාවේ ආහාර සංස්කෘතිය ඉතා විවිධත්වයක් ගනී — පොල්, මුහුදු ආහාර,
           කුළුබඩු සහ තේ මේ සියල්ල එකට රසවත් කරයි. එක් එක් ප්‍රදේශයටම වෙනස්

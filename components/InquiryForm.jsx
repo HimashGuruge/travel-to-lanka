@@ -45,15 +45,15 @@ export default function InquiryForm() {
     >
       <div className="flex flex-col">
         <label htmlFor="inq-name" className={labelClass}>Name</label>
-        <input id="inq-name" name="name" className={inputClass} value={form.name} onChange={onChange} required />
+        <input id="inq-name" name="name" autoComplete="name" className={inputClass} value={form.name} onChange={onChange} required />
       </div>
       <div className="flex flex-col">
         <label htmlFor="inq-email" className={labelClass}>Email</label>
-        <input id="inq-email" name="email" type="email" className={inputClass} value={form.email} onChange={onChange} required />
+        <input id="inq-email" name="email" type="email" autoComplete="email" className={inputClass} value={form.email} onChange={onChange} required />
       </div>
       <div className="flex flex-col">
         <label htmlFor="inq-phone" className={labelClass}>Phone</label>
-        <input id="inq-phone" name="phone" className={inputClass} value={form.phone} onChange={onChange} />
+        <input id="inq-phone" name="phone" type="tel" autoComplete="tel" className={inputClass} value={form.phone} onChange={onChange} />
       </div>
       <div className="flex flex-col">
         <label htmlFor="inq-date" className={labelClass}>Travel date</label>
@@ -71,7 +71,9 @@ export default function InquiryForm() {
         {submitting ? "Sending…" : "Send inquiry"}
       </button>
       {status && (
-        <p className={`col-span-2 text-[0.95rem] ${status.ok ? "font-semibold text-ocean" : "text-sunset"}`}>
+        <p
+          role="status"
+          aria-live="polite" className={`col-span-2 text-[0.95rem] ${status.ok ? "font-semibold text-ocean" : "text-sunset"}`}>
           {status.msg}
         </p>
       )}

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import ThemeToggle from "./ThemeToggle.jsx";
 
 const LINKS = [
@@ -17,6 +17,16 @@ const LINKS = [
 export default function Header() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+
+  // Close the mobile menu with the Escape key.
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e) => {
+      if (e.key === "Escape") setOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
 
   const linkClass = (to) =>
     `ml-[18px] text-[0.95rem] no-underline transition-colors hover:text-gold ${
@@ -36,9 +46,14 @@ export default function Header() {
           Travel<span className="text-sunset">·</span>to Lanka
         </Link>
         <div className="flex items-center gap-3">
-          <nav className="max-[600px]:hidden">
+          <nav aria-label="Main" className="max-[600px]:hidden">
             {LINKS.map((l) => (
-              <Link key={l.to} href={l.to} className={linkClass(l.to)}>
+              <Link
+                key={l.to}
+                href={l.to}
+                aria-current={pathname === l.to ? "page" : undefined}
+                className={linkClass(l.to)}
+              >
                 {l.label}
               </Link>
             ))}
@@ -46,21 +61,27 @@ export default function Header() {
           <ThemeToggle />
           <button
             onClick={() => setOpen((v) => !v)}
-            aria-label="Toggle menu"
+            aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
+            aria-controls="mobile-nav"
             className="hidden rounded-md border-2 border-foam/40 px-3 py-1 text-[1.1rem] transition hover:border-gold hover:bg-foam/10 max-[600px]:inline-flex"
           >
-            {open ? "✕" : "☰"}
+            <span aria-hidden="true">{open ? "✕" : "☰"}</span>
           </button>
         </div>
       </div>
       {open && (
-        <nav className="mt-3 hidden flex-col border-t border-foam/20 pt-2 max-[600px]:flex">
+        <nav
+          id="mobile-nav"
+          aria-label="Main"
+          className="mt-3 hidden flex-col border-t border-foam/20 pt-2 max-[600px]:flex"
+        >
           {LINKS.map((l) => (
             <Link
               key={l.to}
               href={l.to}
               onClick={() => setOpen(false)}
+              aria-current={pathname === l.to ? "page" : undefined}
               className={`py-2 text-[0.95rem] no-underline ${
                 pathname === l.to
                   ? "font-semibold text-gold"

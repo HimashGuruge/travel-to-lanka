@@ -2,6 +2,12 @@ import { db } from "../../lib/db.js";
 import { HistorySection } from "../../lib/models.js";
 import RichText from "../../components/RichText.jsx";
 
+export const metadata = {
+  title: "History & Politics — ශ්‍රී ලංකාවේ ඉතිහාසය",
+  description:
+    "Over 2,500 years of Sri Lankan history — ancient kingdoms, UNESCO World Heritage sites, cultural heritage and modern politics."
+};
+
 export const dynamic = "force-dynamic";
 
 export default async function HistoryPage() {
@@ -11,9 +17,9 @@ export default async function HistoryPage() {
   return (
     <section id="history" className="page-enter bg-white dark:bg-panel px-6 py-14">
       <div className="mx-auto max-w-[1100px]">
-        <h2 className="mb-3 border-l-[6px] border-sunset pl-[14px] text-[1.9rem] font-bold text-deep">
+        <h1 className="mb-3 border-l-[6px] border-sunset pl-[14px] text-[1.9rem] font-bold text-deep">
           ශ්‍රී ලංකාවේ ඉතිහාසය සහ දේශපාලනය
-        </h2>
+        </h1>
         <p className="mb-8 max-w-[800px] font-sinhala leading-[1.8] text-muted dark:text-[#A9C6BE]">
           ශ්‍රී ලංකාවේ වසර 2,500කට අධික ඉතිහාසය, පුරාණ ලෝක උරුම සම්පත්, සංස්කෘතික
           උරුමය සහ නූතන දේශපාලන "ගේම්" (බල අරගල) පිළිබඳ විස්තර පහත දැක්වේ.
