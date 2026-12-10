@@ -3,8 +3,12 @@ import Link from "next/link";
 const LINKS = [
   { to: "/", label: "Home" },
   { to: "/mountains", label: "Mountains" },
-  { to: "/facts", label: "Facts" },
+  { to: "/beaches", label: "Beaches" },
+  { to: "/wildlife", label: "Wildlife" },
   { to: "/food", label: "Food" },
+  { to: "/transport", label: "Transport" },
+  { to: "/hotels", label: "Hotels" },
+  { to: "/facts", label: "Facts" },
   { to: "/about", label: "About" },
   { to: "/history", label: "History" },
   { to: "/cinema", label: "Cinema" }

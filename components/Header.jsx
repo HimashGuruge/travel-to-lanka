@@ -7,8 +7,12 @@ import ThemeToggle from "./ThemeToggle.jsx";
 
 const LINKS = [
   { to: "/mountains", label: "Mountains" },
-  { to: "/facts", label: "Facts" },
+  { to: "/beaches", label: "Beaches" },
+  { to: "/wildlife", label: "Wildlife" },
   { to: "/food", label: "Food" },
+  { to: "/transport", label: "Transport" },
+  { to: "/hotels", label: "Hotels" },
+  { to: "/facts", label: "Facts" },
   { to: "/about", label: "About" },
   { to: "/history", label: "History" },
   { to: "/cinema", label: "Cinema" }
@@ -29,7 +33,7 @@ export default function Header() {
   }, [open]);
 
   const linkClass = (to) =>
-    `ml-[18px] text-[0.95rem] no-underline transition-colors hover:text-gold ${
+    `ml-[14px] text-[0.95rem] no-underline transition-colors hover:text-gold ${
       pathname === to
         ? "font-semibold text-gold"
         : "text-foam/80"

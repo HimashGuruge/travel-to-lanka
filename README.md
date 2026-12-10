@@ -14,6 +14,10 @@ Live dev URL: `http://localhost:5174`
 | Mountains | `/mountains` | Top-10 peaks table (Pidurutalagala → Namunukula) + special detail cards |
 | Facts | `/facts` | Sri Lanka by the numbers (UNESCO sites, history, distance, …) |
 | Food | `/food` | 8 Sri Lankan dishes (rice & curry, kottu, hoppers, watalappan, Ceylon tea) + eating tips |
+| Beaches | `/beaches` | 8 beaches in Sinhala (Mirissa, Unawatuna, Arugam Bay, Passikudah, Nilaveli, Bentota, Weligama, Kalpitiya) + beach tips |
+| Wildlife | `/wildlife` | 8 wildlife spots in Sinhala (Yala, Udawalawe, Minneriya, Wilpattu, Horton Plains, Sinharaja, Pinnawala, whale watching) + safari tips |
+| Transport | `/transport` | 6 ways to travel in Sinhala (tuk-tuk, bus, train, car with driver, flights, rentals) + travel tips |
+| Hotels | `/hotels` | 6 stay types in Sinhala (resorts, boutique, eco lodges, tea bungalows, homestays, guesthouses) + booking tips |
 | About | `/about` | Trip-planning tips + working inquiry form |
 | History | `/history` | 6 sections: ancient kingdoms → colonial era → post-independence politics → 2022 crisis & 2024 upheaval, plus a UNESCO World Heritage sites table and cultural heritage |
 | Cinema | `/cinema` | 16 Sinhala films in 3 categories with watch links |
@@ -31,6 +35,14 @@ Live dev URL: `http://localhost:5174`
 | Cinema | History |
 |---|---|
 | ![Cinema page](screenshot-cinema.png) | ![History page](screenshot-history.png) |
+
+| Beaches | Wildlife |
+|---|---|
+| ![Beaches page](screenshot-beaches.png) | ![Wildlife page](screenshot-wildlife.png) |
+
+| Transport | Hotels |
+|---|---|
+| ![Transport page](screenshot-transport.png) | ![Hotels page](screenshot-hotels.png) |
 
 ## Tech stack
 
