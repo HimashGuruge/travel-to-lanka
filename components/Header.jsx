@@ -18,19 +18,19 @@ export default function Header() {
   const [open, setOpen] = useState(false);
 
   const linkClass = (to) =>
-    `ml-[18px] text-[0.95rem] no-underline transition-colors hover:text-ocean ${
+    `ml-[18px] text-[0.95rem] no-underline transition-colors hover:text-gold ${
       pathname === to
-        ? "font-semibold text-ocean"
-        : "text-muted dark:text-[#A9C6BE]"
+        ? "font-semibold text-gold"
+        : "text-foam/80"
     }`;
 
   return (
-    <header className="sticky top-0 z-50 border-b-[3px] border-ocean bg-white/85 px-6 py-4 backdrop-blur-md dark:bg-panel/85">
+    <header className="sticky top-0 z-50 border-b border-foam/20 bg-deep/80 px-6 py-4 backdrop-blur-xl backdrop-saturate-150">
       <div className="flex items-center justify-between">
         <Link
           href="/"
           onClick={() => setOpen(false)}
-          className="text-[1.2rem] font-extrabold tracking-wide text-ink no-underline dark:text-foam"
+          className="text-[1.2rem] font-extrabold tracking-wide text-foam no-underline"
         >
           Travel<span className="text-sunset">·</span>to Lanka
         </Link>
@@ -47,14 +47,14 @@ export default function Header() {
             onClick={() => setOpen((v) => !v)}
             aria-label="Toggle menu"
             aria-expanded={open}
-            className="hidden rounded-md border-2 border-ocean/40 px-3 py-1 text-[1.1rem] transition hover:bg-foam dark:border-ocean/60 dark:hover:bg-panel2 max-[600px]:inline-flex"
+            className="hidden rounded-md border-2 border-foam/40 px-3 py-1 text-[1.1rem] transition hover:border-gold hover:bg-foam/10 max-[600px]:inline-flex"
           >
             {open ? "✕" : "☰"}
           </button>
         </div>
       </div>
       {open && (
-        <nav className="mt-3 hidden flex-col border-t border-ocean/20 pt-2 max-[600px]:flex">
+        <nav className="mt-3 hidden flex-col border-t border-foam/20 pt-2 max-[600px]:flex">
           {LINKS.map((l) => (
             <Link
               key={l.to}
@@ -62,8 +62,8 @@ export default function Header() {
               onClick={() => setOpen(false)}
               className={`py-2 text-[0.95rem] no-underline ${
                 pathname === l.to
-                  ? "font-semibold text-ocean"
-                  : "text-muted dark:text-[#A9C6BE]"
+                  ? "font-semibold text-gold"
+                  : "text-foam/80"
               }`}
             >
               {l.label}

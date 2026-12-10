@@ -23,7 +23,7 @@ export default function ThemeToggle() {
       onClick={toggle}
       aria-label="Toggle dark mode"
       title={dark ? "Switch to light mode" : "Switch to dark mode"}
-      className="rounded-full border-2 border-ocean/40 px-3 py-1.5 text-[1rem] transition hover:border-ocean hover:bg-foam dark:border-ocean/60 dark:hover:bg-panel2"
+      className="rounded-full border-2 border-foam/40 px-3 py-1.5 text-[1rem] transition hover:border-gold hover:bg-foam/10"
     >
       {dark ? "☀️" : "🌙"}
     </button>
