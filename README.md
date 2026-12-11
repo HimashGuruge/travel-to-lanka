@@ -1,10 +1,14 @@
 # Travel to Lanka 🇱🇰
 
+[![Live Demo](https://img.shields.io/badge/🌐_Live_Demo-sri--lanka--travel-637545)](https://sri-lanka-travel-tawny.vercel.app)
+
 ![Travel to Lanka homepage](screenshot.png)
 
 A Sri Lanka travel guide built with **Next.js (App Router) + Tailwind CSS**, serving English and Sinhala content from a **MongoDB Atlas** database.
 
-Live dev URL: `http://localhost:5174`
+**🌐 Live Demo:** [https://sri-lanka-travel-tawny.vercel.app](https://sri-lanka-travel-tawny.vercel.app) — deployed on Vercel
+
+Local dev URL: `http://localhost:5174`
 
 ## What's inside
 
