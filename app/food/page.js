@@ -66,7 +66,7 @@ export default function FoodPage() {
       />
       <section id="food" className="page-enter bg-foam px-6 py-14 dark:bg-night">
         <div className="mx-auto max-w-[1100px]">
-          <p className="mb-8 max-w-[820px] font-sinhala leading-[1.8] text-muted dark:text-[#B4BE96]">
+          <p className="mb-8 max-w-[820px] font-sinhala leading-[1.8] text-muted dark:text-[#9ECBC5]">
             ශ්‍රී ලංකාවේ ආහාර සංස්කෘතිය ඉතා විවිධත්වයක් ගනී — පොල්, මුහුදු ආහාර,
             කුළුබඩු සහ තේ මේ සියල්ල එකට රසවත් කරයි. එක් එක් ප්‍රදේශයටම වෙනස්
             විශේෂ ආහාර ඇත; පහත දැක්වෙන ඒවා අත්‍යවශ්‍යම වේ.
@@ -91,7 +91,7 @@ export default function FoodPage() {
             ))}
           </div>
 
-          <div className="mt-10 rounded-xl bg-white p-7 shadow-[0_6px_20px_rgba(69,82,48,0.08)] dark:bg-panel">
+          <div className="mt-10 rounded-xl bg-white p-7 shadow-[0_6px_20px_rgba(21,94,117,0.08)] dark:bg-panel">
             <h3 className="mb-4 font-sinhala text-[1.25rem] font-bold text-deep dark:text-foam">
               ආහාර අත්විඳින උපදෙස්
             </h3>
@@ -101,7 +101,7 @@ export default function FoodPage() {
                   key={tip}
                   className={`mb-[14px] rounded-lg border-l-4 ${
                     TIP_ACCENTS[i % TIP_ACCENTS.length]
-                  } bg-foam px-[18px] py-[14px] font-sinhala leading-[1.8] text-ink transition-all last:mb-0 hover:translate-x-1 hover:shadow-[0_4px_14px_rgba(69,82,48,0.12)] dark:bg-panel2 dark:text-foam dark:hover:shadow-[0_4px_14px_rgba(0,0,0,0.4)]`}
+                  } bg-foam px-[18px] py-[14px] font-sinhala leading-[1.8] text-ink transition-all last:mb-0 hover:translate-x-1 hover:shadow-[0_4px_14px_rgba(21,94,117,0.12)] dark:bg-panel2 dark:text-foam dark:hover:shadow-[0_4px_14px_rgba(0,0,0,0.4)]`}
                 >
                   {tip}
                 </li>

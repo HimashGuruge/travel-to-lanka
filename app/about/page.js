@@ -16,7 +16,7 @@ export default function AboutPage() {
         title="Plan your trip"
       />
       <section id="about" className="page-enter mx-auto max-w-[1100px] px-6 py-12">
-        <p className="mb-6 max-w-[820px] font-sinhala leading-[1.8] text-muted dark:text-[#B4BE96]">
+        <p className="mb-6 max-w-[820px] font-sinhala leading-[1.8] text-muted dark:text-[#9ECBC5]">
           Sri Lanka is easy to travel. A classic route is: Colombo → Sigiriya → Kandy →
           Nuwara Eliya → Ella → Yala → Galle → Mirissa. Carry light clothes, sun
           protection, and a little cash for tea and markets. The island is warm all year,

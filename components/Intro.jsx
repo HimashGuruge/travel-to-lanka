@@ -14,7 +14,7 @@ export default function Intro() {
         style={{ animationDelay: "-4s", animationDuration: "12s" }}
       />
 
-      <p className="relative mx-auto max-w-[720px] font-mono text-[0.8rem] uppercase tracking-[2px] text-[#EBEBD8]">
+      <p className="relative mx-auto max-w-[720px] font-mono text-[0.8rem] uppercase tracking-[2px] text-[#F2ECDB]">
         Where to go
       </p>
       <p className="relative mx-auto max-w-[720px]">

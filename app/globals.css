@@ -3,19 +3,19 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  --color-ocean: #637545;
-  --color-deep: #455230;
-  --color-gold: #9ba685;
-  --color-sunset: #637545;
-  --color-sand: #ebebd8;
-  --color-foam: #e0e4d0;
-  --color-ink: #333f21;
-  --color-muted: #5f6a45;
+  --color-ocean: #0e7490;
+  --color-deep: #155e75;
+  --color-gold: #e0a82e;
+  --color-sunset: #e76f51;
+  --color-sand: #f7f1e3;
+  --color-foam: #ddeeea;
+  --color-ink: #0f3e46;
+  --color-muted: #48696e;
 
   /* dark-mode surfaces */
-  --color-night: #242b16;
-  --color-panel: #313a20;
-  --color-panel2: #3c4729;
+  --color-night: #0b2a35;
+  --color-panel: #133947;
+  --color-panel2: #1c4a5b;
 
   --font-display: "Chakra Petch", sans-serif;
   --font-mono: "JetBrains Mono", monospace;
@@ -99,7 +99,7 @@ body {
 
 .dark body {
   background-color: var(--color-night);
-  color: #e0e4d0;
+  color: #d9e9e6;
 }
 
 /* scroll-reveal: hidden until .is-visible is added by <Reveal /> */

@@ -27,7 +27,7 @@ export default async function FactsPage() {
             {items.map((f) => (
               <div key={String(f._id)} className="rounded-lg bg-white/75 px-4 py-[14px] dark:bg-panel">
                 <b className="block text-[1.4rem] text-deep dark:text-foam">{f.value}</b>
-                <span className="text-[0.85rem] text-[#3E5F58] dark:text-[#B4BE96]">{f.label}</span>
+                <span className="text-[0.85rem] text-[#2E6E68] dark:text-[#9ECBC5]">{f.label}</span>
               </div>
             ))}
           </div>

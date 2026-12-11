@@ -77,7 +77,7 @@ export default function Hero() {
       {/* readability gradient */}
       <div
         aria-hidden
-        className="absolute inset-0 bg-[linear-gradient(to_top,rgba(69,82,48,0.82),rgba(155,166,133,0.22)_55%,transparent)]"
+        className="absolute inset-0 bg-[linear-gradient(to_top,rgba(21,94,117,0.82),rgba(224,168,46,0.22)_55%,transparent)]"
       />
 
       {/* drifting glow blob */}
@@ -87,7 +87,7 @@ export default function Hero() {
       />
 
       <div className="relative z-10 max-w-[900px] px-6 pb-24 pt-12">
-        <div className="animate-rise font-mono text-[0.85rem] uppercase tracking-[3px] text-[#EBEBD8]">
+        <div className="animate-rise font-mono text-[0.85rem] uppercase tracking-[3px] text-[#F2ECDB]">
           Sri Lanka · South Asia
         </div>
         <h1 className="mt-2 mb-3 text-[4.2rem] font-extrabold leading-[1.1] text-white max-[600px]:text-[2.6rem]">
@@ -104,10 +104,10 @@ export default function Hero() {
 
         {/* per-slide caption; the key remount replays the rise animation */}
         <div key={index} className="animate-rise">
-          <div className="font-mono text-[0.8rem] uppercase tracking-[2px] text-[#EBEBD8]">
+          <div className="font-mono text-[0.8rem] uppercase tracking-[2px] text-[#F2ECDB]">
             {String(index + 1).padStart(2, "0")} · {slide.place}
           </div>
-          <p className="mt-1 max-w-[560px] text-[#EBEBD8]">{slide.line}</p>
+          <p className="mt-1 max-w-[560px] text-[#F2ECDB]">{slide.line}</p>
         </div>
 
         <div className="mt-6 flex flex-wrap gap-3">
@@ -119,7 +119,7 @@ export default function Hero() {
           </a>
           <Link
             href="/about"
-            className="rounded-full border-2 border-foam/60 px-5 py-2.5 font-semibold text-foam no-underline transition hover:border-gold hover:text-[#EBEBD8]"
+            className="rounded-full border-2 border-foam/60 px-5 py-2.5 font-semibold text-foam no-underline transition hover:border-gold hover:text-[#F2ECDB]"
           >
             Plan your trip
           </Link>
@@ -143,7 +143,7 @@ export default function Hero() {
 
       <div
         aria-hidden
-        className="absolute bottom-24 right-8 z-10 hidden flex-col items-center gap-1 text-[#EBEBD8] sm:flex"
+        className="absolute bottom-24 right-8 z-10 hidden flex-col items-center gap-1 text-[#F2ECDB] sm:flex"
       >
         <span className="font-mono text-[0.7rem] uppercase tracking-[2px]">
           scroll

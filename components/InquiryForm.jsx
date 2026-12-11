@@ -5,7 +5,7 @@ import { useState } from "react";
 const EMPTY = { name: "", email: "", phone: "", travelDate: "", message: "" };
 
 const labelClass =
-  "mb-1.5 font-mono text-[0.85rem] uppercase tracking-wide text-muted dark:text-[#B4BE96]";
+  "mb-1.5 font-mono text-[0.85rem] uppercase tracking-wide text-muted dark:text-[#9ECBC5]";
 const inputClass =
   "w-full rounded-lg border border-ocean/30 bg-white dark:bg-panel2 dark:text-foam [color-scheme:light] dark:[color-scheme:dark] px-[13px] py-[11px] text-[0.95rem] text-ink focus:outline-2 focus:outline-ocean";
 
@@ -73,7 +73,7 @@ export default function InquiryForm() {
       {status && (
         <p
           role="status"
-          aria-live="polite" className={`col-span-2 text-[0.95rem] ${status.ok ? "font-semibold text-ocean dark:text-gold" : "text-sunset dark:text-[#EBEBD8]"}`}>
+          aria-live="polite" className={`col-span-2 text-[0.95rem] ${status.ok ? "font-semibold text-ocean dark:text-gold" : "text-sunset dark:text-[#F2ECDB]"}`}>
           {status.msg}
         </p>
       )}

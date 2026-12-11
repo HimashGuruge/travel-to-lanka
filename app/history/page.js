@@ -24,7 +24,7 @@ export default async function HistoryPage() {
       />
       <section id="history" className="page-enter bg-white dark:bg-panel px-6 py-14">
         <div className="mx-auto max-w-[1100px]">
-          <p className="mb-8 max-w-[800px] font-sinhala leading-[1.8] text-muted dark:text-[#B4BE96]">
+          <p className="mb-8 max-w-[800px] font-sinhala leading-[1.8] text-muted dark:text-[#9ECBC5]">
             ශ්‍රී ලංකාවේ වසර 2,500කට අධික ඉතිහාසය, පුරාණ ලෝක උරුම සම්පත්, සංස්කෘතික
             උරුමය සහ නූතන දේශපාලන "ගේම්" (බල අරගල) පිළිබඳ විස්තර පහත දැක්වේ.
           </p>
@@ -32,7 +32,7 @@ export default async function HistoryPage() {
           {items.map((s) => (
             <div
               key={String(s._id)}
-              className="mb-[26px] rounded-xl bg-foam dark:bg-panel2 p-7 shadow-[0_6px_20px_rgba(69,82,48,0.08)]"
+              className="mb-[26px] rounded-xl bg-foam dark:bg-panel2 p-7 shadow-[0_6px_20px_rgba(21,94,117,0.08)]"
             >
               <h3 className="mb-4 font-sinhala text-[1.25rem] font-bold text-deep dark:text-foam">{s.title}</h3>
               {s.lead && (
@@ -43,7 +43,7 @@ export default async function HistoryPage() {
               {s.blocks.map((b, bi) => (
                 <div key={bi}>
                   {b.heading && (
-                    <h4 className="mb-3 mt-5 font-sinhala text-[1.05rem] font-semibold text-deep dark:text-[#B4BE96]">
+                    <h4 className="mb-3 mt-5 font-sinhala text-[1.05rem] font-semibold text-deep dark:text-[#9ECBC5]">
                       {b.heading}
                     </h4>
                   )}
@@ -51,7 +51,7 @@ export default async function HistoryPage() {
                     it.type === "table" ? (
                       <table
                         key={ii}
-                        className="w-full overflow-hidden rounded-[10px] border-collapse bg-white dark:bg-panel font-sinhala shadow-[0_4px_14px_rgba(69,82,48,0.08)]"
+                        className="w-full overflow-hidden rounded-[10px] border-collapse bg-white dark:bg-panel font-sinhala shadow-[0_4px_14px_rgba(21,94,117,0.08)]"
                       >
                         <tbody>
                           <tr>

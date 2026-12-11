@@ -24,7 +24,7 @@ export default function PageBanner({ image, kicker, title }) {
       {/* readability gradient */}
       <div
         aria-hidden
-        className="absolute inset-0 bg-[linear-gradient(to_top,rgba(69,82,48,0.85),rgba(155,166,133,0.18)_55%,transparent)]"
+        className="absolute inset-0 bg-[linear-gradient(to_top,rgba(21,94,117,0.85),rgba(224,168,46,0.18)_55%,transparent)]"
       />
 
       {/* drifting glow blob */}
@@ -35,7 +35,7 @@ export default function PageBanner({ image, kicker, title }) {
 
       <div className="relative z-10 mx-auto w-full max-w-[1100px] px-6 pb-20 pt-16">
         {kicker && (
-          <div className="animate-rise font-mono text-[0.8rem] uppercase tracking-[3px] text-[#EBEBD8]">
+          <div className="animate-rise font-mono text-[0.8rem] uppercase tracking-[3px] text-[#F2ECDB]">
             {kicker}
           </div>
         )}
