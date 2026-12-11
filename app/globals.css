@@ -3,19 +3,19 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  --color-ocean: #16a34a;
-  --color-deep: #0b3b38;
-  --color-gold: #f5b841;
-  --color-sunset: #e86a33;
-  --color-sand: #f8f3e9;
-  --color-foam: #e4f2ec;
-  --color-ink: #122b29;
-  --color-muted: #5c6b66;
+  --color-ocean: #637545;
+  --color-deep: #455230;
+  --color-gold: #9ba685;
+  --color-sunset: #637545;
+  --color-sand: #ebebd8;
+  --color-foam: #e0e4d0;
+  --color-ink: #333f21;
+  --color-muted: #5f6a45;
 
   /* dark-mode surfaces */
-  --color-night: #0c1a18;
-  --color-panel: #132623;
-  --color-panel2: #1a322e;
+  --color-night: #242b16;
+  --color-panel: #313a20;
+  --color-panel2: #3c4729;
 
   --font-display: "Chakra Petch", sans-serif;
   --font-mono: "JetBrains Mono", monospace;
@@ -99,7 +99,7 @@ body {
 
 .dark body {
   background-color: var(--color-night);
-  color: #e6efec;
+  color: #e0e4d0;
 }
 
 /* scroll-reveal: hidden until .is-visible is added by <Reveal /> */
@@ -197,6 +197,17 @@ body {
   background-clip: text;
   color: transparent;
   animation: gradientPan 7s linear infinite;
+}
+
+/* dark mode: keep the panning gradient readable on dark surfaces */
+.dark .text-pan {
+  background-image: linear-gradient(
+    90deg,
+    var(--color-gold),
+    var(--color-sand),
+    var(--color-gold),
+    var(--color-gold)
+  );
 }
 
 /* page transition: each page slides in from the right when it mounts

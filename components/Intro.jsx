@@ -10,11 +10,11 @@ export default function Intro() {
       />
       <div
         aria-hidden
-        className="animate-drift pointer-events-none absolute -right-16 top-0 h-40 w-40 rounded-full bg-gold/20 blur-3xl"
+        className="animate-drift pointer-events-none absolute -right-16 top-0 h-40 w-40 rounded-full bg-ocean/25 blur-3xl"
         style={{ animationDelay: "-4s", animationDuration: "12s" }}
       />
 
-      <p className="relative mx-auto max-w-[720px] font-mono text-[0.8rem] uppercase tracking-[2px] text-gold">
+      <p className="relative mx-auto max-w-[720px] font-mono text-[0.8rem] uppercase tracking-[2px] text-[#EBEBD8]">
         Where to go
       </p>
       <p className="relative mx-auto max-w-[720px]">

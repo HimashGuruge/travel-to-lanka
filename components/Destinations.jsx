@@ -46,7 +46,7 @@ export default function Destinations({ items }) {
     `rounded-full border-2 px-3 py-1 text-[0.8rem] font-mono uppercase tracking-wide transition ${
       active
         ? "border-ocean bg-ocean text-white"
-        : "border-ocean/40 text-muted hover:border-ocean hover:text-ocean dark:border-ocean/60 dark:text-[#A9C6BE]"
+        : "border-ocean/40 text-muted hover:border-ocean hover:text-ocean dark:border-ocean/60 dark:text-[#B4BE96]"
     }`;
 
   return (
@@ -79,19 +79,19 @@ export default function Destinations({ items }) {
           ))}
         </div>
         {favorites.length > 0 && (
-          <span className="font-mono text-[0.8rem] text-sunset">
+          <span className="font-mono text-[0.8rem] text-sunset dark:text-gold">
             ♥ {favorites.length} saved
           </span>
         )}
       </div>
 
       {filtered.length === 0 ? (
-        <p className="text-muted">No destinations match that search.</p>
+        <p className="text-muted dark:text-[#B4BE96]">No destinations match that search.</p>
       ) : (
         <div className="grid grid-cols-[repeat(auto-fill,minmax(320px,1fr))] gap-5">
           {filtered.map((d, i) => (
             <Reveal key={String(d._id)} delay={i * 60}>
-              <div className="group relative overflow-hidden rounded-lg bg-white shadow-[0_6px_20px_rgba(11,59,56,0.12)] transition hover:-translate-y-[6px] hover:shadow-[0_14px_30px_rgba(11,59,56,0.22)] dark:bg-panel">
+              <div className="group relative overflow-hidden rounded-lg bg-white shadow-[0_6px_20px_rgba(69,82,48,0.12)] transition hover:-translate-y-[6px] hover:shadow-[0_14px_30px_rgba(69,82,48,0.22)] dark:bg-panel">
                 <img
                   src={d.image}
                   alt={d.name}
@@ -115,11 +115,11 @@ export default function Destinations({ items }) {
                   {favorites.includes(String(d._id)) ? "♥" : "♡"}
                 </button>
                 <div className="p-4">
-                  <div className="font-mono text-[0.75rem] uppercase tracking-[2px] text-ocean">
+                  <div className="font-mono text-[0.75rem] uppercase tracking-[2px] text-ocean dark:text-gold">
                     {d.tag}
                   </div>
                   <h3 className="mt-1 mb-1.5 text-[1.25rem]">{d.name}</h3>
-                  <p className="text-[0.95rem] text-muted dark:text-[#A9C6BE]">
+                  <p className="text-[0.95rem] text-muted dark:text-[#B4BE96]">
                     {d.description}
                   </p>
                   {d.linkUrl && <LinkChips links={[{ label: d.linkLabel, url: d.linkUrl }]} />}

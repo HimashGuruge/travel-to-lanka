@@ -1,68 +1,93 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useState } from "react";
+import Link from "next/link";
 import Image from "next/image";
 import WaveDivider from "./WaveDivider.jsx";
+
+const SLIDES = [
+  {
+    src: "/images-small/sigiriya.jpg",
+    place: "Sigiriya",
+    line: "A 1,500-year-old rock fortress rising out of the jungle.",
+  },
+  {
+    src: "/images-small/elephant.jpg",
+    place: "Wild Lanka",
+    line: "Elephants herding through national parks and misty hills.",
+  },
+  {
+    src: "/images-small/train.jpg",
+    place: "Tea-country line",
+    line: "The great train ride — Kandy to Ella, slow and green.",
+  },
+  {
+    src: "/images-small/beach.jpg",
+    place: "Golden coast",
+    line: "Palm-backed beaches on both shores of the island.",
+  },
+];
 
 const WORDS = ["The", "Island", "of", "a", "Thousand", "Wonders"];
 
 export default function Hero() {
-  const bgRef = useRef(null);
+  const [index, setIndex] = useState(0);
+  const [paused, setPaused] = useState(false);
 
-  // Parallax: drift the background image down as the page scrolls.
+  // Auto-advance the slideshow; pause on hover, skip entirely when the
+  // user prefers reduced motion.
   useEffect(() => {
+    if (paused) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    let raf = 0;
-    const onScroll = () => {
-      cancelAnimationFrame(raf);
-      raf = requestAnimationFrame(() => {
-        const y = Math.min(window.scrollY, 500);
-        if (bgRef.current) {
-          bgRef.current.style.transform = `translateY(${y * 0.28}px) scale(1.1)`;
-        }
-      });
-    };
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => {
-      window.removeEventListener("scroll", onScroll);
-      cancelAnimationFrame(raf);
-    };
-  }, []);
+    const id = setInterval(
+      () => setIndex((i) => (i + 1) % SLIDES.length),
+      5000
+    );
+    return () => clearInterval(id);
+  }, [paused]);
+
+  const slide = SLIDES[index];
 
   return (
-    <section className="relative flex min-h-[70vh] items-end overflow-hidden bg-deep">
+    <section
+      className="relative flex min-h-[78vh] items-end overflow-hidden bg-deep"
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+    >
+      {/* crossfading background photos */}
+      {SLIDES.map((s, i) => (
+        <div
+          key={s.src}
+          aria-hidden
+          className={`absolute inset-0 transition-opacity duration-1000 motion-reduce:transition-none ${
+            i === index ? "opacity-100" : "opacity-0"
+          }`}
+        >
+          <Image
+            src={s.src}
+            alt=""
+            fill
+            priority={i === 0}
+            sizes="100vw"
+            className="object-cover"
+          />
+        </div>
+      ))}
+
+      {/* readability gradient */}
       <div
-        ref={bgRef}
         aria-hidden
-        className="absolute left-0 right-0 -top-[35%] bottom-0 will-change-transform"
-      >
-        <Image
-          src="/images-small/travel.jpg"
-          alt=""
-          fill
-          priority
-          sizes="100vw"
-          className="object-cover"
-        />
-      </div>
-      <div
-        aria-hidden
-        className="absolute inset-0 bg-[linear-gradient(to_top,rgba(11,59,56,0.78),rgba(232,106,51,0.25)_60%,transparent)]"
+        className="absolute inset-0 bg-[linear-gradient(to_top,rgba(69,82,48,0.82),rgba(155,166,133,0.22)_55%,transparent)]"
       />
 
-      {/* drifting glow blobs */}
+      {/* drifting glow blob */}
       <div
         aria-hidden
-        className="animate-drift pointer-events-none absolute -left-16 top-8 h-56 w-56 rounded-full bg-gold/25 blur-3xl"
-      />
-      <div
-        aria-hidden
-        className="animate-drift pointer-events-none absolute right-10 top-24 h-44 w-44 rounded-full bg-sunset/25 blur-3xl"
-        style={{ animationDelay: "-6s", animationDuration: "11s" }}
+        className="animate-drift pointer-events-none absolute -left-16 top-8 h-56 w-56 rounded-full bg-ocean/30 blur-3xl"
       />
 
-      <div className="relative z-10 max-w-[900px] px-6 pb-20 pt-12">
-        <div className="animate-rise font-mono text-[0.85rem] uppercase tracking-[3px] text-gold">
+      <div className="relative z-10 max-w-[900px] px-6 pb-24 pt-12">
+        <div className="animate-rise font-mono text-[0.85rem] uppercase tracking-[3px] text-[#EBEBD8]">
           Sri Lanka · South Asia
         </div>
         <h1 className="mt-2 mb-3 text-[4.2rem] font-extrabold leading-[1.1] text-white max-[600px]:text-[2.6rem]">
@@ -76,18 +101,49 @@ export default function Hero() {
             </span>
           ))}
         </h1>
-        <p
-          className="animate-rise max-w-[560px] text-[#EAF2EE]"
-          style={{ animationDelay: "900ms" }}
-        >
-          From ancient rock fortresses to golden beaches and misty tea hills —
-          Sri Lanka packs a whole world into one small island.
-        </p>
+
+        {/* per-slide caption; the key remount replays the rise animation */}
+        <div key={index} className="animate-rise">
+          <div className="font-mono text-[0.8rem] uppercase tracking-[2px] text-[#EBEBD8]">
+            {String(index + 1).padStart(2, "0")} · {slide.place}
+          </div>
+          <p className="mt-1 max-w-[560px] text-[#EBEBD8]">{slide.line}</p>
+        </div>
+
+        <div className="mt-6 flex flex-wrap gap-3">
+          <a
+            href="#destinations"
+            className="rounded-full bg-ocean px-5 py-2.5 font-semibold text-white no-underline transition hover:brightness-110"
+          >
+            Explore destinations
+          </a>
+          <Link
+            href="/about"
+            className="rounded-full border-2 border-foam/60 px-5 py-2.5 font-semibold text-foam no-underline transition hover:border-gold hover:text-[#EBEBD8]"
+          >
+            Plan your trip
+          </Link>
+        </div>
+
+        {/* slide dots */}
+        <div className="mt-6 flex gap-2">
+          {SLIDES.map((s, i) => (
+            <button
+              key={s.src}
+              onClick={() => setIndex(i)}
+              aria-label={`Show ${s.place}`}
+              aria-current={i === index}
+              className={`h-2 rounded-full transition-all ${
+                i === index ? "w-7 bg-gold" : "w-2 bg-foam/50 hover:bg-foam"
+              }`}
+            />
+          ))}
+        </div>
       </div>
 
       <div
         aria-hidden
-        className="absolute bottom-24 right-8 z-10 hidden flex-col items-center gap-1 text-gold sm:flex"
+        className="absolute bottom-24 right-8 z-10 hidden flex-col items-center gap-1 text-[#EBEBD8] sm:flex"
       >
         <span className="font-mono text-[0.7rem] uppercase tracking-[2px]">
           scroll
@@ -95,7 +151,10 @@ export default function Hero() {
         <span className="animate-bob text-[1.2rem]">▾</span>
       </div>
 
-      <WaveDivider tone="deep" className="absolute bottom-0 left-0 right-0 z-10" />
+      <WaveDivider
+        tone="deep"
+        className="absolute bottom-0 left-0 right-0 z-10"
+      />
     </section>
   );
 }

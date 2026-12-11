@@ -16,13 +16,13 @@ const LINKS = [
 
 export default function Footer() {
   return (
-    <footer className="bg-deep px-6 py-8 text-center text-[0.85rem] text-[#A9C6BE]">
+    <footer className="bg-deep px-6 py-8 text-center text-[0.85rem] text-[#EBEBD8]">
       <nav aria-label="Footer" className="mb-4 flex flex-wrap justify-center gap-x-6 gap-y-2">
         {LINKS.map((l) => (
           <Link
             key={l.to}
             href={l.to}
-            className="text-foam/80 no-underline transition-colors hover:text-gold"
+            className="text-foam/80 no-underline transition-colors hover:text-[#EBEBD8]"
           >
             {l.label}
           </Link>
@@ -33,7 +33,7 @@ export default function Footer() {
         href="https://www.pexels.com"
         target="_blank"
         rel="noopener"
-        className="text-gold no-underline"
+        className="text-[#EBEBD8] no-underline hover:underline"
       >
         Pexels
       </a>{" "}

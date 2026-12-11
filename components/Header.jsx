@@ -47,7 +47,7 @@ export default function Header() {
           onClick={() => setOpen(false)}
           className="text-[1.2rem] font-extrabold tracking-wide text-foam no-underline"
         >
-          Travel<span className="text-sunset">·</span>to Lanka
+          Travel<span className="text-gold">·</span>to Lanka
         </Link>
         <div className="flex items-center gap-3">
           <nav aria-label="Main" className="max-[600px]:hidden">

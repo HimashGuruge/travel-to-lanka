@@ -9,8 +9,8 @@ export default function LinkChips({ links, variant = "default" }) {
     "inline-block rounded-md border px-2.5 py-[5px] font-mono text-[0.75rem] no-underline transition";
   const styles =
     variant === "film"
-      ? "border-sunset/25 bg-sand text-sunset hover:-translate-y-[2px] hover:bg-sunset hover:text-white"
-      : "border-ocean/25 bg-foam text-ocean hover:-translate-y-[2px] hover:bg-ocean hover:text-white";
+      ? "border-sunset/25 bg-sand text-deep hover:-translate-y-[2px] hover:bg-sunset hover:text-white"
+      : "border-ocean/25 bg-foam text-deep hover:-translate-y-[2px] hover:bg-ocean hover:text-white";
 
   return (
     <div className="mt-3 flex flex-wrap gap-2">

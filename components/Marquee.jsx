@@ -19,7 +19,7 @@ export default function Marquee() {
   return (
     <div
       aria-hidden
-      className="marquee border-y-2 border-ocean/25 py-3 font-mono text-[0.85rem] uppercase tracking-[3px] text-ocean dark:text-[#A9C6BE]"
+      className="marquee bg-ocean py-3 font-mono text-[0.85rem] uppercase tracking-[3px] text-white"
     >
       <div className="marquee-track">
         <span>{line}</span>
